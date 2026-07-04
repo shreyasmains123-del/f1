@@ -1,0 +1,41 @@
+<div class="page">
+  <h1>Who Will Win the British GP?</h1>
+  <p class="subtitle">Pick your driver, then simulate the race.</p>
+
+  <div class="grid">
+    <button
+      *ngFor="let driver of drivers"
+      class="driver-card"
+      [class.selected]="selectedDriver === driver.name"
+      (click)="selectDriver(driver.name)"
+    >
+      <strong>{{ driver.name }}</strong>
+      <span>{{ driver.team }}</span>
+    </button>
+  </div>
+
+  <div class="actions">
+    <!-- <button class="primary" (click)="runRace()">Run Race</button> -->
+    <button class="secondary" (click)="resetGame()">Reset</button>
+  </div>
+
+  <div class="result" *ngIf="raceDone">
+    <h2>Winner: {{ winner }}</h2>
+    <p *ngIf="podium.length">Podium updated below.</p>
+
+    <h3>Podium</h3>
+    <ol>
+      <li *ngFor="let driver of podium">
+        {{ driver.name }} — {{ driver.team }}
+      </li>
+    </ol>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="modalOpen">
+    <div class="modal" [class.success]="modalSuccess">
+      <h2>{{ modalSuccess ? 'Correct' : 'Wrong Answer' }}</h2>
+      <p>{{ modalMessage }}</p>
+      <button (click)="closeModal()">OK</button>
+    </div>
+  </div>
+</div>
